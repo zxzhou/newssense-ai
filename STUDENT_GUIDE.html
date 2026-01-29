@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NewsSense AI - Student Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+        }
+        
+        h1 {
+            color: #1f77b4;
+            font-size: 2.5em;
+            margin-bottom: 0.5em;
+            border-bottom: 3px solid #1f77b4;
+            padding-bottom: 0.3em;
+        }
+        
+        h2 {
+            color: #1f77b4;
+            font-size: 1.8em;
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 0.3em;
+        }
+        
+        h3 {
+            color: #1f77b4;
+            font-size: 1.4em;
+            margin-top: 1.2em;
+            margin-bottom: 0.6em;
+        }
+        
+        h4 {
+            color: #666;
+            font-size: 1.2em;
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+        }
+        
+        p {
+            margin-bottom: 1em;
+        }
+        
+        ul, ol {
+            margin-left: 2em;
+            margin-bottom: 1em;
+        }
+        
+        li {
+            margin-bottom: 0.5em;
+        }
+        
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9em;
+            color: #c7254e;
+        }
+        
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1em 0;
+            border-left: 4px solid #1f77b4;
+        }
+        
+        pre code {
+            background-color: transparent;
+            padding: 0;
+            color: #333;
+        }
+        
+        blockquote {
+            border-left: 4px solid #1f77b4;
+            padding-left: 1em;
+            margin: 1em 0;
+            color: #666;
+            font-style: italic;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 1em 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        a {
+            color: #1f77b4;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1em 0;
+        }
+        
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        th {
+            background-color: #1f77b4;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .toc {
+            background-color: #f9f9f9;
+            padding: 1em;
+            border-radius: 5px;
+            margin: 1em 0;
+        }
+        
+        @media print {
+            body {
+                max-width: 100%;
+                padding: 10px;
+            }
+            
+            h1, h2, h3 {
+                page-break-after: avoid;
+            }
+            
+            pre, blockquote {
+                page-break-inside: avoid;
+            }
+            
+            img {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+<h1 id="newssense-ai-step-by-step-student-guide">NewsSense AI - Step-by-Step Student Guide 📚</h1>
+<p><strong>A beginner-friendly guide to building your personalized news discovery engine</strong></p>
+<p>This guide is designed for students with limited programming experience. Follow these steps carefully, and you'll have a working news app by the end!</p>
+<hr />
+<h2 id="what-youll-build">🎯 What You'll Build</h2>
+<p><strong>NewsSense AI</strong> is a Streamlit-based web application that helps professionals cut through information overload by:</p>
+<ul>
+<li>🔍 <strong>Fetching news articles</strong> based on your specific keywords</li>
+<li>🤖 <strong>Using Google Gemini AI</strong> to summarize articles intelligently</li>
+<li>📊 <strong>Analyzing sentiment</strong> (positive/negative/neutral) for each article</li>
+<li>📰 <strong>Presenting everything</strong> in a clean, organized dashboard</li>
+</ul>
+<blockquote>
+<p>💡 <strong>Goal:</strong> Transform 30+ minutes of daily news browsing into minutes of actionable insights!</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">📋 Table of Contents</h2>
+<ol>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#step-1-get-your-api-keys">Step 1: Get Your API Keys</a></li>
+<li><a href="#step-2-set-up-your-development-environment">Step 2: Set Up Your Development Environment</a></li>
+<li><a href="#step-3-create-the-project-structure">Step 3: Create the Project Structure</a></li>
+<li><a href="#step-4-install-dependencies">Step 4: Install Dependencies</a></li>
+<li><a href="#step-5-configure-api-keys">Step 5: Configure API Keys</a></li>
+<li><a href="#step-6-build-the-application">Step 6: Build the Application</a></li>
+<li><a href="#step-7-test-your-application">Step 7: Test Your Application</a></li>
+<li><a href="#step-8-save-your-code-to-github">Step 8: Save Your Code to GitHub</a></li>
+<li><a href="#step-9-design-and-expand-your-turn">Step 9: Design and Expand (Your Turn!)</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ol>
+<hr />
+<h2 id="prerequisites">Prerequisites</h2>
+<p>Before you start, make sure you have:
+- A computer (Mac, Windows, or Linux)
+- Internet connection
+- Basic understanding of how to use a computer
+- <strong>No prior programming experience required!</strong> 🎉</p>
+<hr />
+<p><strong>Sample UI Preview:</strong></p>
+<p><img alt="NewsSense AI Interface" src="NewsSense_AI.png" /></p>
+<p><em>This is what your app should look like when running!</em></p>
+<h2 id="step-1-get-your-api-keys">Step 1: Get Your API Keys</h2>
+<p>API keys are like passwords that allow your app to access external services. You'll need two keys:</p>
+<h3 id="11-get-newsapi-key-free">1.1 Get NewsAPI Key (Free)</h3>
+<p><strong>NewsAPI</strong> provides news articles from various sources.</p>
+<ol>
+<li><strong>Go to NewsAPI website:</strong></li>
+<li>Open your web browser</li>
+<li>
+<p>Visit: https://newsapi.org/register</p>
+</li>
+<li>
+<p><strong>Create an account:</strong></p>
+</li>
+<li>Click "Get API Key" or "Sign Up"</li>
+<li>Fill in your email address</li>
+<li>Choose a password</li>
+<li>
+<p>Click "Create Account"</p>
+</li>
+<li>
+<p><strong>Get your API key:</strong></p>
+</li>
+<li>After signing up, you'll see your API key on the dashboard</li>
+<li>It looks like: <code>a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6</code></li>
+<li><strong>IMPORTANT:</strong> Copy this key and save it somewhere safe (like a text file)</li>
+<li>Free tier: 100 requests per day (perfect for learning!)</li>
+</ol>
+<h3 id="12-get-llm-api-key-choose-one">1.2 Get LLM API Key (Choose One)</h3>
+<p>You need an AI model to summarize articles. Choose one:</p>
+<h4 id="option-a-google-gemini-recommended-free-tier-available">Option A: Google Gemini (Recommended - Free Tier Available)</h4>
+<ol>
+<li><strong>Go to Google AI Studio:</strong></li>
+<li>Visit: https://makersuite.google.com/app/apikey</li>
+<li>
+<p>Sign in with your Google account</p>
+</li>
+<li>
+<p><strong>Create API key:</strong></p>
+</li>
+<li>Click "Create API Key"</li>
+<li>Select "Create API key in new project" (or use existing project)</li>
+<li>Copy your API key</li>
+<li>It looks like: <code>AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz</code></li>
+<li><strong>Save this key!</strong></li>
+</ol>
+<h4 id="option-b-openai-alternative">Option B: OpenAI (Alternative)</h4>
+<ol>
+<li><strong>Go to OpenAI:</strong></li>
+<li>Visit: https://platform.openai.com/api-keys</li>
+<li>
+<p>Sign up or log in</p>
+</li>
+<li>
+<p><strong>Create API key:</strong></p>
+</li>
+<li>Click "Create new secret key"</li>
+<li>Copy the key (you'll only see it once!)</li>
+<li><strong>Save this key immediately!</strong></li>
+<li>Note: OpenAI requires a paid account (but has free credits for new users)</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] NewsAPI key saved
+- [ ] Gemini or OpenAI API key saved</p>
+<hr />
+<h2 id="step-2-set-up-your-development-environment">Step 2: Set Up Your Development Environment</h2>
+<p>You'll use an AI-powered code editor to help you build the app. These tools can write code for you!</p>
+<h3 id="21-choose-your-ai-code-editor">2.1 Choose Your AI Code Editor</h3>
+<p><strong>Recommended: Cursor</strong> (Best for beginners)</p>
+<ol>
+<li><strong>Download Cursor:</strong></li>
+<li>Visit: https://cursor.sh/</li>
+<li>Click "Download"</li>
+<li>
+<p>Install the application (follow the installation wizard)</p>
+</li>
+<li>
+<p><strong>Open Cursor:</strong></p>
+</li>
+<li>Launch Cursor from your applications folder</li>
+<li>It looks similar to VS Code but with AI superpowers!</li>
+</ol>
+<p><strong>Alternative Options:</strong>
+- <strong>Claude Code</strong> (if you are comfortable with terminal CLI)
+- <strong>CodeX</strong> (From OpenAI)</p>
+<h3 id="22-install-python">2.2 Install Python</h3>
+<p>Your app uses Python programming language.</p>
+<ol>
+<li><strong>Check if Python is installed:</strong></li>
+<li>Open Terminal (Mac/Linux) or Command Prompt (Windows)</li>
+<li>Type: <code>python --version</code></li>
+<li>If you see a version number (like "Python 3.11.0"), you're good!</li>
+<li>
+<p>If you see an error, continue to step 2</p>
+</li>
+<li>
+<p><strong>Install Python (if needed):</strong></p>
+</li>
+<li><strong>Mac:</strong> Python usually comes pre-installed. If not, visit: https://www.python.org/downloads/</li>
+<li><strong>Windows:</strong> Download from: https://www.python.org/downloads/<ul>
+<li><strong>IMPORTANT:</strong> Check "Add Python to PATH" during installation!</li>
+</ul>
+</li>
+<li>
+<p><strong>Linux:</strong> Usually pre-installed. If not: <code>sudo apt install python3</code></p>
+</li>
+<li>
+<p><strong>Verify installation:</strong></p>
+</li>
+<li>Close and reopen Terminal/Command Prompt</li>
+<li>Type: <code>python --version</code> again</li>
+<li>You should see a version number</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Cursor (or another AI code editor) installed
+- [ ] Python installed and verified</p>
+<hr />
+<h2 id="step-3-create-the-project-structure">Step 3: Create the Project Structure</h2>
+<p>Now let's set up your project folder.</p>
+<h3 id="31-create-project-folder">3.1 Create Project Folder</h3>
+<ol>
+<li><strong>Choose a location:</strong></li>
+<li>Create a folder on your Desktop called <code>my-news-app</code></li>
+<li>
+<p>Or use any location you prefer</p>
+</li>
+<li>
+<p><strong>Open in Cursor:</strong></p>
+</li>
+<li>Open Cursor</li>
+<li>Click "File" → "Open Folder"</li>
+<li>Select your <code>my-news-app</code> folder</li>
+</ol>
+<h3 id="32-create-project-files">3.2 Create Project Files</h3>
+<p>In Cursor, create these files (right-click → New File):</p>
+<ol>
+<li><strong><code>app.py</code></strong> - Main application file (we'll build this)</li>
+<li><strong><code>requirements.txt</code></strong> - List of Python packages needed</li>
+<li><strong><code>.env</code></strong> - Your API keys (we'll add this later)</li>
+<li><strong><code>README.md</code></strong> - Project documentation</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Project folder created
+- [ ] Folder opened in Cursor
+- [ ] Empty files created (app.py, requirements.txt, .env, README.md)</p>
+<hr />
+<h2 id="step-4-install-dependencies">Step 4: Install Dependencies</h2>
+<p>Dependencies are pre-written code libraries that make building easier.</p>
+<h3 id="41-create-requirementstxt">4.1 Create requirements.txt</h3>
+<p>Open <code>requirements.txt</code> in Cursor and add:</p>
+<div class="codehilite"><pre><span></span><code>streamlit&gt;=1.28.0
+requests&gt;=2.31.0
+google-generativeai&gt;=0.3.0
+google-genai&gt;=0.2.0
+python-dotenv&gt;=1.0.0
+</code></pre></div>
+
+<p><strong>What these do:</strong>
+- <code>streamlit</code> - Creates the web interface
+- <code>requests</code> - Fetches news from the internet
+- <code>google-generativeai</code> &amp; <code>google-genai</code> - AI model access
+- <code>python-dotenv</code> - Securely loads API keys</p>
+<h3 id="42-install-the-packages">4.2 Install the Packages</h3>
+<ol>
+<li><strong>Open Terminal in Cursor:</strong></li>
+<li>
+<p>Click "Terminal" → "New Terminal" (or press <code>Ctrl+`</code>)</p>
+</li>
+<li>
+<p><strong>Install packages:</strong></p>
+</li>
+<li>Type: <code>pip install -r requirements.txt</code></li>
+<li>Press Enter</li>
+<li>Wait for installation to complete (may take 1-2 minutes)</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] requirements.txt created with packages listed
+- [ ] All packages installed successfully</p>
+<hr />
+<h2 id="step-5-configure-api-keys">Step 5: Configure API Keys</h2>
+<p>Now let's add your API keys securely.</p>
+<h3 id="51-create-env-file">5.1 Create .env File</h3>
+<ol>
+<li>
+<p><strong>Open <code>.env</code> file in Cursor</strong></p>
+</li>
+<li>
+<p><strong>Add your API keys:</strong>
+   <code>NEWSAPI_KEY=your_newsapi_key_here
+   GEMINI_API_KEY=your_gemini_key_here</code></p>
+</li>
+<li>
+<p><strong>Replace the placeholders:</strong></p>
+</li>
+<li>Replace <code>your_newsapi_key_here</code> with your actual NewsAPI key</li>
+<li>Replace <code>your_gemini_key_here</code> with your actual Gemini key</li>
+<li><strong>No spaces around the <code>=</code> sign!</strong></li>
+<li><strong>No quotes needed!</strong></li>
+</ol>
+<p>Example:
+   <code>NEWSAPI_KEY=a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6
+   GEMINI_API_KEY=AIzaSyAbCdEfGhIjKlMnOpQrStUvWxYz</code></p>
+<ol>
+<li><strong>Save the file</strong> (Ctrl+S or Cmd+S)</li>
+</ol>
+<p><strong>⚠️ IMPORTANT:</strong> Never share your <code>.env</code> file or commit it to public repositories!</p>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] .env file created
+- [ ] Both API keys added correctly</p>
+<hr />
+<h2 id="step-6-build-the-application">Step 6: Build the Application</h2>
+<p>Now the fun part! Let's build your app. You have the option:</p>
+<h3 id="use-ai-assistant-recommended-for-beginners">Use AI Assistant (Recommended for Beginners)</h3>
+<ol>
+<li><strong>Open Cursor's AI Chat:</strong></li>
+<li>Press <code>Ctrl+L</code> (or <code>Cmd+L</code> on Mac)</li>
+<li>
+<p>This opens the AI assistant</p>
+</li>
+<li>
+<p><strong>Ask Cursor to build the app:</strong></p>
+</li>
+<li>
+<p>Type or your prompt, remeber to be specific: "Create a Streamlit news app that:</p>
+<ul>
+<li>Fetches news from NewsAPI based on keywords</li>
+<li>Uses Gemini AI to summarize articles</li>
+<li>Shows sentiment analysis</li>
+<li>Has a chat feature to ask questions about articles</li>
+<li>Uses API keys from .env file"</li>
+</ul>
+</li>
+<li>
+<p>Cursor will generate the code for you!</p>
+</li>
+</ol>
+<h3 id="61-key-features-to-include">6.1 Key Features to Include</h3>
+<p>Your app should have:</p>
+<ol>
+<li><strong>Sidebar with:</strong></li>
+<li>Keyword input (text area)</li>
+<li>Max articles slider</li>
+<li>
+<p>Fetch button</p>
+</li>
+<li>
+<p><strong>Main area with:</strong></p>
+</li>
+<li>
+<p>Article cards showing:</p>
+<ul>
+<li>Title (clickable link)</li>
+<li>Source and date</li>
+<li>AI-generated summary</li>
+<li>Sentiment indicator</li>
+</ul>
+</li>
+<li>
+<p><strong>Chat tab:</strong></p>
+</li>
+<li>Ability to ask questions about articles</li>
+<li>AI responses based on article content</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] app.py file with complete code
+- [ ] Code saved and ready to run</p>
+<hr />
+<h2 id="step-7-test-your-application">Step 7: Test Your Application</h2>
+<p>Time to see your app in action!</p>
+<h3 id="71-run-the-application">7.1 Run the Application</h3>
+<ol>
+<li>
+<p><strong>Open Terminal in Cursor</strong> (if not already open)</p>
+</li>
+<li>
+<p><strong>Run the app:</strong></p>
+</li>
+<li>Type: <code>streamlit run app.py</code></li>
+<li>
+<p>Press Enter</p>
+</li>
+<li>
+<p><strong>Wait for the app to start:</strong></p>
+</li>
+<li>You'll see: "You can now view your Streamlit app in your browser"</li>
+<li>The app will automatically open in your browser</li>
+<li>URL will be: <code>http://localhost:8501</code></li>
+</ol>
+<h3 id="72-test-the-features">7.2 Test the Features</h3>
+<ol>
+<li><strong>Enter keywords:</strong></li>
+<li>In the sidebar, type keywords like: "AI", "Technology", "Science"</li>
+<li>
+<p>One keyword per line</p>
+</li>
+<li>
+<p><strong>Fetch news:</strong></p>
+</li>
+<li>Click "Fetch News" button</li>
+<li>
+<p>Wait for articles to load and be processed</p>
+</li>
+<li>
+<p><strong>View articles:</strong></p>
+</li>
+<li>Scroll through the article cards</li>
+<li>Check the summaries and sentiment</li>
+<li>
+<p>Click article titles to open full articles</p>
+</li>
+<li>
+<p><strong>Test chat:</strong></p>
+</li>
+<li>Go to the "Chat" tab</li>
+<li>Ask questions like:<ul>
+<li>"What are the main themes in these articles?"</li>
+<li>"Which articles are positive?"</li>
+<li>"Summarize the most important news"</li>
+</ul>
+</li>
+</ol>
+<h3 id="73-common-issues">7.3 Common Issues</h3>
+<p><strong>Problem:</strong> "Module not found"
+- <strong>Solution:</strong> Run <code>pip install -r requirements.txt</code> again</p>
+<p><strong>Problem:</strong> "API key not found"
+- <strong>Solution:</strong> Check your <code>.env</code> file is in the same folder as <code>app.py</code>
+- <strong>Solution:</strong> Make sure there are no spaces around <code>=</code> in <code>.env</code></p>
+<p><strong>Problem:</strong> "No articles found"
+- <strong>Solution:</strong> Check your NewsAPI key is correct
+- <strong>Solution:</strong> Try different keywords
+- <strong>Solution:</strong> Check if you've exceeded daily limit (100 requests/day)</p>
+<p><strong>Problem:</strong> "Error analyzing article"
+- <strong>Solution:</strong> Check your Gemini API key is correct
+- <strong>Solution:</strong> Wait a moment and try again (rate limiting)</p>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] App running successfully
+- [ ] Articles displaying correctly
+- [ ] Chat feature working</p>
+<hr />
+<h2 id="step-8-save-your-code-to-github">Step 8: Save Your Code to GitHub</h2>
+<p>Now that your app is working, let's save it to GitHub! GitHub is like a "cloud storage" for your code that lets you:
+- Back up your work
+- Share your project
+- Track changes over time
+- Collaborate with others</p>
+<h3 id="81-create-a-github-account">8.1 Create a GitHub Account</h3>
+<ol>
+<li><strong>Go to GitHub:</strong></li>
+<li>Visit: https://github.com/</li>
+<li>
+<p>Click "Sign up" in the top right</p>
+</li>
+<li>
+<p><strong>Create your account:</strong></p>
+</li>
+<li>Enter your email address</li>
+<li>Choose a username (this will be your GitHub profile name)</li>
+<li>Create a password</li>
+<li>
+<p>Verify your email address</p>
+</li>
+<li>
+<p><strong>Complete setup:</strong></p>
+</li>
+<li>Follow the on-screen instructions</li>
+<li>Choose the free plan (it's perfect for learning!)</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] GitHub account created
+- [ ] Email verified
+- [ ] Logged into GitHub</p>
+<h3 id="82-install-git">8.2 Install Git</h3>
+<p>Git is the tool that lets you save code to GitHub. It's like a "save button" for your code.</p>
+<ol>
+<li><strong>Check if Git is installed:</strong></li>
+<li>Open Terminal in Cursor</li>
+<li>Type: <code>git --version</code></li>
+<li>If you see a version number (like "git version 2.40.0"), you're good!</li>
+<li>
+<p>If you see an error, continue to step 2</p>
+</li>
+<li>
+<p><strong>Install Git (if needed):</strong></p>
+</li>
+<li><strong>Mac:</strong> <ul>
+<li>Git usually comes pre-installed</li>
+<li>If not: <code>brew install git</code> (if you have Homebrew)</li>
+<li>Or download from: https://git-scm.com/download/mac</li>
+</ul>
+</li>
+<li><strong>Windows:</strong><ul>
+<li>Download from: https://git-scm.com/download/win</li>
+<li>Run the installer (use default settings)</li>
+</ul>
+</li>
+<li>
+<p><strong>Linux:</strong></p>
+<ul>
+<li>Run: <code>sudo apt install git</code> (Ubuntu/Debian)</li>
+<li>Or: <code>sudo yum install git</code> (CentOS/RHEL)</li>
+</ul>
+</li>
+<li>
+<p><strong>Configure Git:</strong></p>
+</li>
+<li>In Terminal, type:
+     <code>bash
+     git config --global user.name "Your Name"
+     git config --global user.email "your.email@example.com"</code></li>
+<li>Replace with your actual name and email</li>
+<li>Press Enter after each command</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Git installed
+- [ ] Git configured with your name and email</p>
+<h3 id="83-create-a-gitignore-file">8.3 Create a .gitignore File</h3>
+<p>A <code>.gitignore</code> file tells Git which files to NOT save (like your API keys!).</p>
+<ol>
+<li><strong>Create <code>.gitignore</code> file:</strong></li>
+<li>In Cursor, right-click in your project folder</li>
+<li>Select "New File"</li>
+<li>
+<p>Name it: <code>.gitignore</code></p>
+</li>
+<li>
+<p><strong>Add content to <code>.gitignore</code>:</strong>
+   ```
+   # Environment variables (contains API keys - NEVER share!)
+   .env
+   .streamlit/secrets.toml</p>
+</li>
+</ol>
+<p># Python cache files
+   <strong>pycache</strong>/
+   <em>.py[cod]
+   </em>$py.class
+   *.so
+   .Python</p>
+<p># Virtual environments
+   env/
+   venv/
+   ENV/
+   .venv</p>
+<p># IDE files
+   .vscode/
+   .idea/
+   <em>.swp
+   </em>.swo</p>
+<p># OS files
+   .DS_Store
+   Thumbs.db
+   ```</p>
+<ol>
+<li><strong>Save the file</strong> (Ctrl+S or Cmd+S)</li>
+</ol>
+<p><strong>⚠️ IMPORTANT:</strong> This ensures your <code>.env</code> file (with API keys) is NEVER uploaded to GitHub!</p>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] <code>.gitignore</code> file created
+- [ ] <code>.env</code> file listed in <code>.gitignore</code></p>
+<h3 id="84-create-a-github-repository">8.4 Create a GitHub Repository</h3>
+<ol>
+<li><strong>Go to GitHub:</strong></li>
+<li>Visit: https://github.com/</li>
+<li>
+<p>Make sure you're logged in</p>
+</li>
+<li>
+<p><strong>Create a new repository:</strong></p>
+</li>
+<li>Click the "+" icon in the top right</li>
+<li>
+<p>Select "New repository"</p>
+</li>
+<li>
+<p><strong>Fill in repository details:</strong></p>
+</li>
+<li><strong>Repository name:</strong> <code>newsense-ai</code> (or any name you like)</li>
+<li><strong>Description:</strong> "A personalized news discovery engine"</li>
+<li><strong>Visibility:</strong> Choose "Public" (so you can share it!) or "Private"</li>
+<li><strong>DO NOT</strong> check "Initialize with README" (we already have files)</li>
+<li>
+<p>Click "Create repository"</p>
+</li>
+<li>
+<p><strong>Copy the repository URL:</strong></p>
+</li>
+<li>GitHub will show you a page with instructions</li>
+<li>Copy the repository URL (looks like: <code>https://github.com/yourusername/newsense-ai.git</code>)</li>
+<li>Save this URL - you'll need it!</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] GitHub repository created
+- [ ] Repository URL copied</p>
+<h3 id="85-initialize-git-in-your-project">8.5 Initialize Git in Your Project</h3>
+<ol>
+<li><strong>Open Terminal in Cursor:</strong></li>
+<li>Make sure you're in your project folder</li>
+<li>Type: <code>pwd</code> to see current directory</li>
+<li>
+<p>If not in your project folder, type: <code>cd path/to/your/project</code></p>
+</li>
+<li>
+<p><strong>Initialize Git:</strong>
+   <code>bash
+   git init</code></p>
+</li>
+<li>
+<p>This creates a Git repository in your folder</p>
+</li>
+<li>
+<p><strong>Add all files:</strong>
+   <code>bash
+   git add .</code></p>
+</li>
+<li>
+<p>This stages all your files (except those in <code>.gitignore</code>)</p>
+</li>
+<li>
+<p><strong>Create your first commit:</strong>
+   <code>bash
+   git commit -m "Initial commit: NewsSense AI app"</code></p>
+</li>
+<li>This saves your code with a message</li>
+<li>The <code>-m</code> flag adds a message describing what you're saving</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Git initialized in your project
+- [ ] Files added to Git
+- [ ] First commit created</p>
+<h3 id="86-connect-to-github-and-push">8.6 Connect to GitHub and Push</h3>
+<ol>
+<li><strong>Add GitHub as remote:</strong>
+   <code>bash
+   git remote add origin https://github.com/yourusername/newsense-ai.git</code></li>
+<li>Replace <code>yourusername/newsense-ai</code> with your actual repository URL</li>
+<li>
+<p>This connects your local project to GitHub</p>
+</li>
+<li>
+<p><strong>Rename main branch (if needed):</strong>
+   <code>bash
+   git branch -M main</code></p>
+</li>
+<li>
+<p>This ensures your branch is named "main" (GitHub's default)</p>
+</li>
+<li>
+<p><strong>Push to GitHub:</strong>
+   <code>bash
+   git push -u origin main</code></p>
+</li>
+<li>This uploads your code to GitHub</li>
+<li>
+<p>You may be asked to log in - use your GitHub username and a Personal Access Token (see below)</p>
+</li>
+<li>
+<p><strong>Authentication:</strong></p>
+</li>
+<li>If asked for password, you need a <strong>Personal Access Token</strong> (not your GitHub password)</li>
+<li><strong>Create a token:</strong><ol>
+<li>Go to: https://github.com/settings/tokens</li>
+<li>Click "Generate new token" → "Generate new token (classic)"</li>
+<li>Give it a name: "NewsSense AI Project"</li>
+<li>Select expiration (30 days is fine for learning)</li>
+<li>Check "repo" scope</li>
+<li>Click "Generate token"</li>
+<li><strong>Copy the token immediately</strong> (you won't see it again!)</li>
+</ol>
+</li>
+<li>Use this token as your password when pushing</li>
+</ol>
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Code pushed to GitHub
+- [ ] Repository visible on GitHub.com</p>
+<h3 id="87-verify-your-code-is-on-github">8.7 Verify Your Code is on GitHub</h3>
+<ol>
+<li><strong>Visit your repository:</strong></li>
+<li>Go to: <code>https://github.com/yourusername/newsense-ai</code></li>
+<li>
+<p>You should see all your files!</p>
+</li>
+<li>
+<p><strong>Check important things:</strong></p>
+</li>
+<li>✅ <code>app.py</code> is there</li>
+<li>✅ <code>requirements.txt</code> is there</li>
+<li>✅ <code>README.md</code> is there</li>
+<li>
+<p>✅ <code>.env</code> is <strong>NOT</strong> there (good! It's in <code>.gitignore</code>)</p>
+</li>
+<li>
+<p><strong>View your code:</strong></p>
+</li>
+<li>Click on any file to view it</li>
+<li>You can see your code online!</li>
+</ol>
+<h3 id="88-making-future-changes">8.8 Making Future Changes</h3>
+<p>Whenever you make changes to your code:</p>
+<ol>
+<li><strong>Check what changed:</strong>
+   <code>bash
+   git status</code></li>
+<li>
+<p>Shows which files you modified</p>
+</li>
+<li>
+<p><strong>Add your changes:</strong>
+   <code>bash
+   git add .</code></p>
+</li>
+<li>
+<p>Stages all changes</p>
+</li>
+<li>
+<p><strong>Commit with a message:</strong>
+   <code>bash
+   git commit -m "Added dark mode feature"</code></p>
+</li>
+<li>
+<p>Replace the message with what you actually changed</p>
+</li>
+<li>
+<p><strong>Push to GitHub:</strong>
+   <code>bash
+   git push</code></p>
+</li>
+<li>Uploads your changes</li>
+</ol>
+<p><strong>Pro Tip:</strong> Commit often! It's like saving your game - you can always go back to a previous version.</p>
+<h3 id="89-common-git-commands">8.9 Common Git Commands</h3>
+<p>Here are the commands you'll use most:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1"># Check status</span>
+git<span class="w"> </span>status
+
+<span class="c1"># Add all changes</span>
+git<span class="w"> </span>add<span class="w"> </span>.
+
+<span class="c1"># Commit changes</span>
+git<span class="w"> </span>commit<span class="w"> </span>-m<span class="w"> </span><span class="s2">&quot;Your message here&quot;</span>
+
+<span class="c1"># Push to GitHub</span>
+git<span class="w"> </span>push
+
+<span class="c1"># Pull latest changes (if working on multiple computers)</span>
+git<span class="w"> </span>pull
+
+<span class="c1"># View commit history</span>
+git<span class="w"> </span>log
+</code></pre></div>
+
+<p><strong>✅ Checkpoint:</strong> You should now have:
+- [ ] Code saved to GitHub
+- [ ] Understanding of basic Git commands
+- [ ] Ability to push future changes</p>
+<hr />
+<h2 id="step-9-design-and-expand-your-turn">Step 9: Design and Expand (Your Turn!)</h2>
+<p>Now that you have a working app, it's time to make it your own! Here are ideas to expand:</p>
+<h3 id="91-design-improvements">9.1 Design Improvements</h3>
+<p><strong>Visual Design:</strong>
+- [ ] Change colors and styling
+- [ ] Add custom fonts
+- [ ] Create a logo or header image
+- [ ] Improve article card layout
+- [ ] Add animations or transitions</p>
+<p><strong>User Experience:</strong>
+- [ ] Add filters (by date, source, sentiment)
+- [ ] Add sorting options
+- [ ] Add bookmark/favorite articles feature
+- [ ] Add export to PDF/CSV
+- [ ] Add dark mode toggle</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<h3 id="common-errors-and-solutions">Common Errors and Solutions</h3>
+<p><strong>Error: "streamlit: command not found"</strong>
+- <strong>Solution:</strong> Install Streamlit: <code>pip install streamlit</code></p>
+<p><strong>Error: "ModuleNotFoundError: No module named 'X'"</strong>
+- <strong>Solution:</strong> Install missing module: <code>pip install X</code></p>
+<p><strong>Error: "Port 8501 is already in use"</strong>
+- <strong>Solution:</strong> Close other Streamlit apps or use: <code>streamlit run app.py --server.port 8502</code></p>
+<p><strong>Error: "API rate limit exceeded"</strong>
+- <strong>Solution:</strong> Wait a few minutes or upgrade your API plan</p>
+<p><strong>Error: "Invalid API key"</strong>
+- <strong>Solution:</strong> Double-check your API keys in <code>.env</code> file
+- <strong>Solution:</strong> Make sure keys don't have extra spaces or quotes</p>
+<p><strong>Error: "git: command not found"</strong>
+- <strong>Solution:</strong> Install Git (see Step 8.2)
+- <strong>Solution:</strong> Restart Terminal after installing</p>
+<p><strong>Error: "Permission denied" when pushing to GitHub</strong>
+- <strong>Solution:</strong> Use Personal Access Token instead of password
+- <strong>Solution:</strong> Make sure token has "repo" scope enabled</p>
+<p><strong>Error: "remote origin already exists"</strong>
+- <strong>Solution:</strong> Remove existing remote: <code>git remote remove origin</code>
+- <strong>Solution:</strong> Then add it again with correct URL</p>
+<p><strong>Error: ".env file showing on GitHub"</strong>
+- <strong>Solution:</strong> Check <code>.gitignore</code> includes <code>.env</code>
+- <strong>Solution:</strong> Remove from Git: <code>git rm --cached .env</code> then commit</p>
+<h3 id="getting-help">Getting Help</h3>
+<ol>
+<li><strong>Check documentation:</strong></li>
+<li>Streamlit: https://docs.streamlit.io/</li>
+<li>NewsAPI: https://newsapi.org/docs</li>
+<li>
+<p>Google Gemini: https://ai.google.dev/docs</p>
+</li>
+<li>
+<p><strong>Ask Cursor:</strong></p>
+</li>
+<li>Describe your problem</li>
+<li>Ask for code examples</li>
+<li>
+<p>Request explanations</p>
+</li>
+<li>
+<p><strong>Search online:</strong></p>
+</li>
+<li>Google your error message</li>
+<li>Check Stack Overflow</li>
+<li>
+<p>Look at GitHub issues</p>
+</li>
+<li>
+<p><strong>Ask for help:</strong></p>
+</li>
+<li>Classmates</li>
+<li>Instructors</li>
+<li>Online communities</li>
+</ol>
+<hr />
+<h2 id="congratulations">🎉 Congratulations!</h2>
+<p>You've built your own news discovery app! Here's what you've accomplished:</p>
+<ul>
+<li>✅ Set up a development environment</li>
+<li>✅ Obtained and configured API keys</li>
+<li>✅ Built a functional web application</li>
+<li>✅ Integrated AI for summarization</li>
+<li>✅ Created an interactive chat feature</li>
+<li>✅ Learned to expand and customize</li>
+</ul>
+<h3 id="next-steps">Next Steps</h3>
+<ol>
+<li><strong>Keep learning:</strong></li>
+<li>Practice with more features</li>
+<li>Try different AI models</li>
+<li>
+<p>Experiment with designs</p>
+</li>
+<li>
+<p><strong>Share your work:</strong></p>
+</li>
+<li>Show friends and family</li>
+<li>Get feedback</li>
+<li>
+<p>Improve based on suggestions</p>
+</li>
+<li>
+<p><strong>Build more projects:</strong></p>
+</li>
+<li>Apply what you learned</li>
+<li>Try new ideas</li>
+<li>Keep coding!</li>
+</ol>
+<hr />
+<h2 id="additional-resources">📚 Additional Resources</h2>
+<ul>
+<li><strong>Streamlit Tutorial:</strong> https://docs.streamlit.io/get-started</li>
+<li><strong>Python Basics:</strong> https://www.python.org/about/gettingstarted/</li>
+<li><strong>NewsAPI Docs:</strong> https://newsapi.org/docs</li>
+<li><strong>Gemini API Docs:</strong> https://ai.google.dev/docs</li>
+<li><strong>Cursor Documentation:</strong> https://cursor.sh/docs</li>
+<li><strong>Git/GitHub Tutorial:</strong> https://docs.github.com/en/get-started/quickstart</li>
+<li><strong>Git Basics:</strong> https://git-scm.com/doc</li>
+<li><strong>GitHub Guides:</strong> https://guides.github.com/</li>
+</ul>
+<hr />
+<p><strong>Happy Coding! 🚀</strong></p>
+<p><em>Remember: Every expert was once a beginner. Keep practicing and don't be afraid to experiment!</em></p>
+</body>
+</html>
